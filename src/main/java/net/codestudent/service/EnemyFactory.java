@@ -9,13 +9,15 @@ import net.codestudent.model.Enemy;
  */
 public class EnemyFactory {
 
-    public static Enemy createRandom(ActDefinition act, int playerXp) {
+    public static Enemy createRandom(ActDefinition act, int playerXp)
+    {
         int idx = (int) (Math.random() * act.enemyNames.length);
         return new Enemy(act.enemyNames[idx], playerXp, act.enemyLevels[idx]);
     }
 
     /** Финальный босс — всегда первый (и единственный) в массиве акта */
-    public static Enemy createBoss(ActDefinition act, int playerXp) {
+    public static Enemy createBoss(ActDefinition act, int playerXp)
+    {
         return new Enemy(act.enemyNames[0], playerXp, act.enemyLevels[0]);
     }
 }

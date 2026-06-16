@@ -11,17 +11,17 @@ public class ActDefinition {
 
     public enum EncounterType { BATTLE, REST, SHOP }
 
-    public final int            actNumber;
-    public final int            zoneId;
-    public final int            xpThreshold;   // XP игрока для перехода в следующий акт
-    public final String[]       enemyNames;
-    public final int[]          enemyLevels;
+    public final int actNumber;
+    public final int zoneId;
+    public final int xpThreshold;   // XP игрока для перехода в следующий акт
+    public final String[] enemyNames;
+    public final int[] enemyLevels;
     public final EncounterType[] encounterPool; // Из чего выбирается случайная встреча
-    public final String         introMethod;   // Имя метода Story для вступления
-    public final String         outroMethod;   // Имя метода Story для завершения
-    public final boolean        canFlee;       // Можно ли убежать в этом акте
-    public final boolean        fullHealOnEnd; // Восстановить HP при завершении акта
-    public final Trait          rewardTrait;   // null = нет награды чертой
+    public final String introMethod;   // Имя метода Story для вступления
+    public final String outroMethod;   // Имя метода Story для завершения
+    public final boolean canFlee;       // Можно ли убежать в этом акте
+    public final boolean fullHealOnEnd; // Восстановить HP при завершении акта
+    public final Trait rewardTrait;   // null = нет награды чертой
 
     public ActDefinition(
             int actNumber,

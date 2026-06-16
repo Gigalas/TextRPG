@@ -15,7 +15,8 @@ public class PlayerService {
     /**
      * Позволяет игроку выбрать атакующую или защитную черту.
      */
-    public static void chooseTrait(Player player) {
+    public static void chooseTrait(Player player)
+    {
         Trait atkTrait = TraitData.nextAttackTrait(player.numAtkUpgrades);
         Trait defTrait = TraitData.nextDefenseTrait(player.numDefUpgrades);
 
@@ -37,7 +38,8 @@ public class PlayerService {
     /**
      * Отдых — восстанавливает часть HP.
      */
-    public static void takeRest(Player player) {
+    public static void takeRest(Player player)
+    {
         ConsoleUI.clearScreen();
         if (player.getRestsLeft() < 1) {
             ConsoleUI.printHeading("У вас не осталось возможностей отдохнуть.");
@@ -67,7 +69,8 @@ public class PlayerService {
     /**
      * Магазин странствующего торговца.
      */
-    public static void visitShop(Player player) {
+    public static void visitShop(Player player)
+    {
         ConsoleUI.clearScreen();
         int price = (int) (Math.random() * (10 + player.countPotions() * 3) + 10 + player.countPotions());
 

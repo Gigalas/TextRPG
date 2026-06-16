@@ -8,15 +8,17 @@ import net.codestudent.model.Player;
  * Весь вывод, связанный с боём.
  * Сервис боя возвращает данные → BattleUI их отображает.
  */
-public class BattleUI {
-
-    public static void printBattleStart(Enemy enemy) {
+public class BattleUI
+{
+    public static void printBattleStart(Enemy enemy)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("Вы столкнулись с " + enemy.name + "! (Уровень " + enemy.getLevel() + ")");
         ConsoleUI.waitForInput();
     }
 
-    public static void printBattleMenu(Player player, Enemy enemy) {
+    public static void printBattleMenu(Player player, Enemy enemy)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("⚔  БОЙ");
         ConsoleUI.println(player.name + "  HP: " + player.hp + "/" + player.maxHp
@@ -29,7 +31,8 @@ public class BattleUI {
         ConsoleUI.println("(3) Убежать");
     }
 
-    public static void printRoundResult(int dmgDealt, int dmgTaken, String enemyName) {
+    public static void printRoundResult(int dmgDealt, int dmgTaken, String enemyName)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("Результат раунда");
         ConsoleUI.println("Вы нанесли " + dmgDealt + " урона " + enemyName + ".");
@@ -38,7 +41,8 @@ public class BattleUI {
         ConsoleUI.waitForInput();
     }
 
-    public static void printBattleResult(BattleResult result, String enemyName) {
+    public static void printBattleResult(BattleResult result, String enemyName)
+    {
         ConsoleUI.clearScreen();
         switch (result.outcome) {
             case PLAYER_WIN -> {
@@ -57,25 +61,29 @@ public class BattleUI {
         ConsoleUI.waitForInput();
     }
 
-    public static void printPotionUsed(int newHp, int maxHp) {
+    public static void printPotionUsed(int newHp, int maxHp)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("Вы выпили зелье и восстановили здоровье до " + newHp + "/" + maxHp + ".");
         ConsoleUI.waitForInput();
     }
 
-    public static void printNoPotionAvailable() {
+    public static void printNoPotionAvailable()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("У вас нет зелий или здоровье уже полное.");
         ConsoleUI.waitForInput();
     }
 
-    public static void printCannotFlee() {
+    public static void printCannotFlee()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("ВЫ НЕ МОЖЕТЕ УБЕЖАТЬ ОТ ЗЛОГО ИМПЕРАТОРА!");
         ConsoleUI.waitForInput();
     }
 
-    public static void printFleeFailure(int dmgTaken) {
+    public static void printFleeFailure(int dmgTaken)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("Вам не удалось сбежать!");
         ConsoleUI.println("В спешке вы получили " + dmgTaken + " урона.");

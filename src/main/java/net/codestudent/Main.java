@@ -14,30 +14,26 @@ import net.codestudent.ui.MenuUI;
  */
 public class Main {
 
-    public static void main(String[] args) {
-        // 1. Экран заголовка
+    public static void main(String[] args)
+    {
         MenuUI.printTitleScreen();
 
-        // 2. Имя игрока
         String name = askPlayerName();
 
-        // 3. Вступление к истории
         Story.printIntro();
 
-        // 4. Создаём игрока и даём выбрать начальную черту
         Player player = new Player(name);
         PlayerService.chooseTrait(player);
 
-        // 5. Вступление первого акта
         Story.printFirstActIntro();
 
-        // 6. Запускаем движок
         GameState state  = new GameState(player);
         GameEngine engine = new GameEngine(state);
         engine.run();
     }
 
-    private static String askPlayerName() {
+    private static String askPlayerName()
+    {
         String name;
         boolean confirmed = false;
         do {

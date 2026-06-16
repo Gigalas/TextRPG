@@ -12,7 +12,8 @@ import net.codestudent.ui.ConsoleUI;
  */
 public class Story {
 
-    public static void printIntro() {
+    public static void printIntro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("ИСТОРИЯ");
@@ -23,7 +24,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printFirstActIntro() {
+    public static void printFirstActIntro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("АКТ I — ВСТУПЛЕНИЕ");
@@ -35,7 +37,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printFirstActOutro() {
+    public static void printFirstActOutro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("АКТ I — ЗАВЕРШЕНИЕ");
@@ -46,7 +49,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printSecondActIntro() {
+    public static void printSecondActIntro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("АКТ II — ВСТУПЛЕНИЕ");
@@ -58,7 +62,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printSecondActOutro() {
+    public static void printSecondActOutro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("АКТ II — ЗАВЕРШЕНИЕ");
@@ -70,7 +75,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printThirdActIntro() {
+    public static void printThirdActIntro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("АКТ III — ВСТУПЛЕНИЕ");
@@ -82,7 +88,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printThirdActOutro() {
+    public static void printThirdActOutro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("АКТ III — ЗАВЕРШЕНИЕ");
@@ -94,7 +101,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printForthActIntro() {
+    public static void printForthActIntro()
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("АКТ IV — ФИНАЛ");
@@ -106,7 +114,8 @@ public class Story {
         ConsoleUI.waitForInput();
     }
 
-    public static void printEnd(Player player) {
+    public static void printEnd(Player player)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printSeparator(30);
         ConsoleUI.println("Поздравляю, " + player.name + "!");
@@ -116,7 +125,8 @@ public class Story {
         ConsoleUI.println("Надеюсь, вам понравилось!");
     }
 
-    public static void printDeath(Player player) {
+    public static void printDeath(Player player)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("Вы погибли...");
         ConsoleUI.println("Вы заработали " + player.xp + " XP в своём путешествии.");
@@ -125,7 +135,8 @@ public class Story {
     }
 
     /** Диспетчер: вызывает метод по имени из ActDefinition */
-    public static void callByName(String methodName, Player player) {
+    public static void callByName(String methodName, Player player)
+    {
         if (methodName == null) return;
         try {
             Story.class.getMethod(methodName).invoke(null);

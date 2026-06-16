@@ -97,14 +97,21 @@ public class ActRegistry {
         )
     );
 
-    public static List<ActDefinition> getAll() { return ACTS; }
+    public static List<ActDefinition> getAll()
+    {
+        return ACTS;
+    }
 
-    public static ActDefinition getAct(int actNumber) {
+    public static ActDefinition getAct(int actNumber)
+    {
         return ACTS.stream()
                 .filter(a -> a.actNumber == actNumber)
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Акт не найден: " + actNumber));
     }
 
-    public static int getTotalActs() { return ACTS.size(); }
+    public static int getTotalActs()
+    {
+        return ACTS.size();
+    }
 }

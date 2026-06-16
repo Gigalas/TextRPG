@@ -7,21 +7,28 @@ package net.codestudent.model;
  */
 public class BattleResult {
 
-    public enum Outcome { PLAYER_WIN, PLAYER_FLED, PLAYER_DIED }
+    public enum Outcome
+    {
+        PLAYER_WIN,
+        PLAYER_FLED,
+        PLAYER_DIED
+    }
 
     public final Outcome outcome;
-    public final int     xpGained;
-    public final int     goldGained;
+    public final int xpGained;
+    public final int goldGained;
     public final boolean gotExtraRest;
 
-    private BattleResult(Outcome outcome, int xpGained, int goldGained, boolean gotExtraRest) {
+    private BattleResult(Outcome outcome, int xpGained, int goldGained, boolean gotExtraRest)
+    {
         this.outcome      = outcome;
         this.xpGained     = xpGained;
         this.goldGained   = goldGained;
         this.gotExtraRest = gotExtraRest;
     }
 
-    public static BattleResult win(int xpGained, int goldGained, boolean gotExtraRest) {
+    public static BattleResult win(int xpGained, int goldGained, boolean gotExtraRest)
+    {
         return new BattleResult(Outcome.PLAYER_WIN, xpGained, goldGained, gotExtraRest);
     }
 

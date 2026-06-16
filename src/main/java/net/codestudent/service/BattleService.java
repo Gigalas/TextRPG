@@ -16,7 +16,8 @@ public class BattleService {
      * Запускает полный бой между игроком и врагом.
      * @param canFlee разрешено ли убегать в текущем акте
      */
-    public static BattleResult runBattle(Player player, Enemy enemy, boolean canFlee) {
+    public static BattleResult runBattle(Player player, Enemy enemy, boolean canFlee)
+    {
         BattleUI.printBattleStart(enemy);
 
         while (player.isAlive() && enemy.isAlive()) {
@@ -58,7 +59,8 @@ public class BattleService {
 
     // ─── Приватные хелперы ──────────────────────────────────────────────────────
 
-    private static void usePotion(Player player, Enemy enemy) {
+    private static void usePotion(Player player, Enemy enemy)
+    {
         if (player.countPotions() > 0 && player.hp < player.maxHp) {
             player.removeOnePotion();
             player.heal(player.maxHp); // Полное восстановление
@@ -68,7 +70,8 @@ public class BattleService {
         }
     }
 
-    private static BattleResult tryFlee(Player player, Enemy enemy, boolean canFlee) {
+    private static BattleResult tryFlee(Player player, Enemy enemy, boolean canFlee)
+    {
         if (!canFlee) {
             BattleUI.printCannotFlee();
             return null; // Продолжаем бой
@@ -83,7 +86,8 @@ public class BattleService {
         return player.isAlive() ? null : BattleResult.died();
     }
 
-    private static BattleResult buildVictory(Player player, Enemy enemy) {
+    private static BattleResult buildVictory(Player player, Enemy enemy)
+    {
         int goldEarned    = (int) (Math.random() * enemy.xp);
         boolean extraRest = Math.random() < 0.225;
         return BattleResult.win(enemy.xp, goldEarned, extraRest);

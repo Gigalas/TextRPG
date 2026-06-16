@@ -33,7 +33,8 @@ public class MenuUI {
         ConsoleUI.println("(4) Выйти из игры");
     }
 
-    public static void printCharacterInfo(Player player, int currentAct, int xpToNext) {
+    public static void printCharacterInfo(Player player, int currentAct, int xpToNext)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("ИНФОРМАЦИЯ О ПЕРСОНАЖЕ");
         ConsoleUI.println(player.name + "\t\tHP: " + player.hp + "/" + player.maxHp);
@@ -56,7 +57,8 @@ public class MenuUI {
         ConsoleUI.waitForInput();
     }
 
-    public static void printInventory(Player player) {
+    public static void printInventory(Player player)
+    {
         ConsoleUI.clearScreen();
         ConsoleUI.printHeading("ИНВЕНТАРЬ");
         if (player.getInventory().isEmpty()) {

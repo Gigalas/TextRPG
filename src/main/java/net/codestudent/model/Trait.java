@@ -8,7 +8,7 @@ public class Trait {
 
     public enum TraitType { ATTACK, DEFENSE }
 
-    public final String    name;
+    public final String name;
     public final TraitType type;
 
     public Trait(String name, TraitType type) {

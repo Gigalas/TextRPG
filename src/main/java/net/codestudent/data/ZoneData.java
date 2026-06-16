@@ -13,7 +13,8 @@ public class ZoneData {
         "Тронный зал"
     };
 
-    public static String getZoneName(int id) {
+    public static String getZoneName(int id)
+    {
         if (id < 0 || id >= ZONES.length)
             return "Неизвестная зона";
         return ZONES[id];

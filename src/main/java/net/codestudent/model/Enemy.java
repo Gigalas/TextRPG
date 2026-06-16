@@ -8,7 +8,8 @@ public class Enemy extends Character {
 
     private final int level;
 
-    public Enemy(String name, int playerXp, int level) {
+    public Enemy(String name, int playerXp, int level)
+    {
         super(
             name,
             (int) (Math.random() * playerXp / 3.0 + 5),

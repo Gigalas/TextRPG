@@ -26,7 +26,8 @@ public class GameEngine {
 
     // ─── Главный игровой цикл ───────────────────────────────────────────────────
 
-    public void run() {
+    public void run()
+    {
         while (state.isRunning()) {
             MenuUI.printMainMenu(state.getCurrentAct().zoneId);
             int choice = ConsoleUI.readChoice("-> ", 4);
@@ -34,7 +35,8 @@ public class GameEngine {
         }
     }
 
-    private void handleMenuChoice(int choice) {
+    private void handleMenuChoice(int choice)
+    {
         switch (choice) {
             case 1 -> continueJourney();
             case 2 -> MenuUI.printCharacterInfo(state.getPlayer(), state.getCurrentActNum(), getXpToNext());
@@ -45,7 +47,8 @@ public class GameEngine {
 
     // ─── Путешествие ────────────────────────────────────────────────────────────
 
-    private void continueJourney() {
+    private void continueJourney()
+    {
         // Сначала проверяем, не надо ли перейти в следующий акт
         if (state.shouldAdvanceAct()) {
             transitionToNextAct();
@@ -63,7 +66,8 @@ public class GameEngine {
 
     // ─── Переход между актами ───────────────────────────────────────────────────
 
-    private void transitionToNextAct() {
+    private void transitionToNextAct()
+    {
         ActDefinition current = state.getCurrentAct();
         Player player = state.getPlayer();
 
@@ -90,7 +94,8 @@ public class GameEngine {
 
     // ─── Встречи ────────────────────────────────────────────────────────────────
 
-    private void runRandomEncounter(ActDefinition act) {
+    private void runRandomEncounter(ActDefinition act)
+    {
         int idx = (int) (Math.random() * act.encounterPool.length);
         ActDefinition.EncounterType type = act.encounterPool[idx];
 
@@ -101,7 +106,8 @@ public class GameEngine {
         }
     }
 
-    private void runFinalBoss() {
+    private void runFinalBoss()
+    {
         ActDefinition act = state.getCurrentAct();
         Enemy boss = EnemyFactory.createBoss(act, state.getPlayer().xp);
         runBattle(act, false); // canFlee = false для финального акта всегда
@@ -109,7 +115,8 @@ public class GameEngine {
 
     // ─── Бой ────────────────────────────────────────────────────────────────────
 
-    private void runBattle(ActDefinition act, boolean isBoss) {
+    private void runBattle(ActDefinition act, boolean isBoss)
+    {
         Player player = state.getPlayer();
         Enemy enemy   = isBoss
                 ? EnemyFactory.createBoss(act, player.xp)
@@ -125,7 +132,8 @@ public class GameEngine {
         }
     }
 
-    private void handleVictory(Player player, Enemy enemy, BattleResult result) {
+    private void handleVictory(Player player, Enemy enemy, BattleResult result)
+    {
         // Начисляем награды
         player.xp += result.xpGained;
         player.setGold(player.getGold() + result.goldGained);
@@ -147,14 +155,16 @@ public class GameEngine {
         }
     }
 
-    private void handleDeath() {
+    private void handleDeath()
+    {
         Story.printDeath(state.getPlayer());
         state.setRunning(false);
     }
 
     // ─── Хелперы ────────────────────────────────────────────────────────────────
 
-    private int getXpToNext() {
+    private int getXpToNext()
+    {
         // Небольшой трюк: храним порог в GameState, достаём через пересчёт
         // В реальной игре лучше вынести xpToNextLevel как публичный геттер GameState
         return (int) (10 * Math.pow(1.5, state.getPlayer().getLevel() - 1));

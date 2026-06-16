@@ -6,14 +6,20 @@ package net.codestudent.model;
  */
 public class Item {
 
-    public enum ItemType { POTION, WEAPON, ARMOR }
+    public enum ItemType
+    {
+        POTION,
+        WEAPON,
+        ARMOR
+    }
 
-    public final String   name;
+    public final String name;
     public final ItemType type;
-    public final int      value;   // Стоимость в золоте
-    public final int      power;   // Мощность эффекта (HP восстановления, бонус атаки, и т.д.)
+    public final int value;   // Стоимость в золоте
+    public final int power;   // Мощность эффекта (HP восстановления, бонус атаки, и т.д.)
 
-    public Item(String name, ItemType type, int value, int power) {
+    public Item(String name, ItemType type, int value, int power)
+    {
         this.name  = name;
         this.type  = type;
         this.value = value;

@@ -11,7 +11,8 @@ public abstract class Character {
     public int hp;
     public int xp;
 
-    public Character(String name, int maxHp, int xp) {
+    public Character(String name, int maxHp, int xp)
+    {
         this.name  = name;
         this.maxHp = maxHp;
         this.xp    = xp;
